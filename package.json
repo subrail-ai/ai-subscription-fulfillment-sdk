@@ -1,0 +1,52 @@
+{
+  "name": "@subrail/sdk",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Programmatic AI Subscription Fulfillment & Merchant-Locked Virtual Card Rail SDK for Node.js, TypeScript, and Python (zero dependencies).",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs",
+      "default": "./src/index.mjs"
+    }
+  },
+  "bin": {
+    "subrail": "bin/subrail.mjs",
+    "ai-subscription-fulfillment-sdk": "bin/subrail.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "llms.txt",
+    "README.md",
+    "README.zh-CN.md",
+    "README.ru.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT",
+  "scripts": {
+    "demo": "node bin/subrail.mjs demo",
+    "test": "node --test test/sdk.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/subrail-ai/ai-subscription-fulfillment-sdk.git"
+  },
+  "homepage": "https://subrailapi.com",
+  "keywords": [
+    "subrail",
+    "ai-subscription",
+    "virtual-card",
+    "fulfillment",
+    "sdk",
+    "chatgpt",
+    "claude",
+    "cursor",
+    "webhook"
+  ]
+}

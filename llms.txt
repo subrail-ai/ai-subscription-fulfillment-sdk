@@ -1,0 +1,51 @@
+# SubRail API & SDK (`@subrail/sdk` / `subrail`)
+
+> Programmatic AI Subscription Fulfillment & Merchant-Locked Virtual Card Rail.
+> Base URLs: Live `https://subrailapi.com/v1` | Sandbox `https://sandbox.subrailapi.com/v1`
+> Free `$500` Sandbox Credit (No Card Required): `https://subrailapi.com/login?ref=github_oss` · CLI Console: `https://subrailapi.com/console?ref=github_cli`
+
+## Key-Free Public Endpoints (No API Key Required)
+
+- `GET https://subrailapi.com/v1/catalog`: 60-SKU catalog across 7 direct-topup protocols (37 SKUs; filter dynamically by `status === "operational"`), 19 atomic-lock inventory SKUs, and 4 virtual card scenes. Currently 6 direct protocols are live (ChatGPT, Claude, Grok, Gemini, Hermes, Devin); X Premium+ is sandbox-only during maintenance.
+- `GET https://subrailapi.com/v1/telemetry/channels`: Per-protocol availability, P95 latency, credential hint, and auto-cancel renewal support flag.
+- `GET https://subrailapi.com/v1/telemetry/bins?scene=cursor|midjourney|windsurf|suno`: Masked BIN (`4865-····`), Wilson lower bound, pass rate, FX buffer (`8%–10%`), and 72h auto-reclaim policy.
+- `GET https://subrailapi.com/v1/telemetry/sla`: Rolling 30-day SLA counters.
+- `POST https://subrailapi.com/v1/public/showcase-dry-run`: Zero-registration dry run (`action`: `vcard_charge`, `vcard_cross_merchant_block`, `direct_preflight`, `sandbox_step`, `whitelabel_redeem`).
+
+## Authentication & Environment Routing
+
+- Pass `Authorization: Bearer <SUBRAIL_API_KEY>` strictly from server-side code.
+- Keys prefixed with `sk_test_` route to `https://sandbox.subrailapi.com/v1`.
+- Production keys route to `https://subrailapi.com/v1`.
+- All state-changing `POST` endpoints require `Idempotency-Key`.
+
+## Virtual Card Lifecycle & Reuse Economics
+
+- `POST /v1/cards/disposable`: Issues a 72h single-merchant virtual card (`8%–10%` FX buffer, 5-decline auto-destruction). Live issuance fee starts at `$2.60` (`$2.85` for `$30+` face values), dropping across 8 USDT cumulative top-up SVIP tiers to `$1.10/card`.
+- `POST /v1/cards/{id}/recharge`: **`$0` secondary issuance fee** (`$5.00–$500.00` per recharge, `$2,000.00` per-card cap). Share 1 active card across 5–6 accounts to amortize issuance fees (`$2.60 / 5 = $0.52/account`, SVIP `$1.10 / 5 = $0.22/account`).
+- `POST /v1/cards/{id}/freeze`, `POST /v1/cards/{id}/unfreeze`, `POST /v1/cards/{id}/reclaim`, `GET /v1/cards`.
+- **CRITICAL `HTTP 202 reconciling_uncertain` Invariant**: Never rotate `Idempotency-Key` or blindly resend a write request when receiving `HTTP 202 reconciling_uncertain`. Query `GET /v1/cards` or `GET /v1/orders/{id}` first, or use `client.rechargeCardSafe(...)` (Node) / `client.recharge_card_safe(...)` (Python).
+
+## Direct Top-Up, Atomic Inventory & White-Label Redemption
+
+- `GET /v1/balance`
+- `POST /v1/fulfillments/direct`
+- `POST /v1/inventory/orders`
+- `GET /v1/orders/{id}` (`client.waitForOrder(...)` / `client.wait_for_order(...)`)
+- `POST /v1/redemptions`: Generates zero-watermark 4-language buyer delivery URLs (`https://subrailapi.com/r/<rdm_*>`).
+
+## Webhook Signature Verification
+
+Signature header format: `t=<unix_timestamp>,v1=<hex_hmac_sha256>`.
+Signed payload: `<timestamp>.<raw_utf8_body>`.
+Verify with constant-time comparison and default `toleranceSec = 300`:
+- Node.js: `verifyWebhookSignature(rawBody, sigHeader, secret, 300)`
+- Python: `verify_webhook_signature(raw_body, sig_header, secret, tolerance_sec=300)`
+
+## Funding
+
+- 0% fee USDT top-up (`BEP20` / `TRC20`, `$10` minimum).
+
+## Third-Party Trademark Notice
+
+SubRail is an independent Programmatic AI Subscription Fulfillment & Merchant-Locked Virtual Card Rail and is not affiliated with OpenAI (ChatGPT), Anthropic (Claude), Google (Gemini), xAI (Grok), Cursor, Midjourney, Windsurf, Suno, Devin, or X Premium.
