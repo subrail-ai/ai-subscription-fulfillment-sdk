@@ -4,9 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "subrail"
-version = "1.0.0"
+version = "1.1.0"
 description = "Programmatic AI Subscription Fulfillment & Merchant-Locked Virtual Card Rail Python SDK (zero external dependencies)."
-readme = "../README.md"
+readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
 authors = [{ name = "SubRail" }]
@@ -15,6 +15,7 @@ dependencies = []
 
 [project.urls]
 Homepage = "https://subrailapi.com"
+Documentation = "https://subrail-ai.github.io/"
 Repository = "https://github.com/subrail-ai/ai-subscription-fulfillment-sdk"
 
 [tool.setuptools.packages.find]
