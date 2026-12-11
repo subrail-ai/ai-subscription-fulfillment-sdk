@@ -7,7 +7,7 @@ import {
   verifyWebhookSignatureDetailed
 } from '../src/index.mjs';
 
-const CLI_VERSION = '1.0.0';
+const CLI_VERSION = '1.1.0';
 const CONSOLE_SIGNUP_URL = 'https://subrailapi.com/console';
 const LOGIN_SIGNUP_URL = 'https://subrailapi.com/login';
 
@@ -128,7 +128,7 @@ function printHelp() {
       `subrail v${CLI_VERSION} — Programmatic AI Subscription Fulfillment & Merchant-Locked Virtual Card Rail`,
       '',
       'Usage:',
-      '  npx -y github:subrail-ai/ai-subscription-fulfillment-sdk demo [--offline] [--json]',
+      '  npx -y -p @subrail/sdk subrail demo [--offline] [--json]',
       '  subrail catalog [--operational] [--type direct_topup|inventory|disposable_card] [--protocol <name>] [--offline] [--json]',
       '  subrail check-webhook --sig "<t=...,v1=...>" --secret "<secret>" (--body "<json>" | --file path) [--tolerance 300] [--json]',
       '',

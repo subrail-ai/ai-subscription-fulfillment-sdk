@@ -22,6 +22,18 @@
 - **Строгий `Idempotency-Key` и обработка `HTTP 202 reconciling_uncertain`**: `rechargeCardSafe` / `recharge_card_safe` проверяют статус заказа перед повторной попыткой без смены ключа.
 - **Проверка вебхуков `HMAC-SHA256`** с защитой от replay-атак (`toleranceSec = 300`).
 
+## Установка и быстрый старт
+
+```bash
+npm install @subrail/sdk
+pip install subrail
+
+# Демо без регистрации и ключей
+npx -y -p @subrail/sdk subrail demo
+```
+
+Получить бесплатный баланс **$500 и ключ песочницы `sk_test_*`** по email (без привязки карты): <https://subrailapi.com/login?lang=ru&utm_source=github_sdk>
+
 ```bash
 npm run demo
 npm test

@@ -47,15 +47,30 @@ When used alongside [`ai-auto-recharge-faka-plugin`](https://github.com/subrail-
 
 ## Quick Start
 
+### Install Official Packages
+
+```bash
+# Node.js / TypeScript
+npm install @subrail/sdk
+
+# Python
+pip install subrail
+```
+
 ### CLI Showcase (Key-Free Public Demo)
 
 ```bash
+# Run instantly without installing or signing up:
+npx -y -p @subrail/sdk subrail demo
+
+# Or clone and run local tests:
 git clone https://github.com/subrail-ai/ai-subscription-fulfillment-sdk.git
 cd ai-subscription-fulfillment-sdk
-
 npm run demo
 npm test
 ```
+
+Need a sandbox API key? Claim **$500 free test credits (`sk_test_*`)** with email sign-up (no card required): <https://subrailapi.com/login?lang=en&utm_source=github_sdk>
 
 ### Node.js / TypeScript
 

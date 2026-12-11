@@ -28,6 +28,21 @@
 3. **恒定时间 Webhook 验签**：支持 `t=<unix>,v1=<hex>` 时间窗防重放与 `timingSafeEqual` 比对。
 4. **防浏览器误用保护**：若在前端 DOM 环境下尝试实例化携带 `sk_*` 密钥的客户端，会立刻抛错拦截。
 
+## 安装与快速开始
+
+```bash
+# Node.js / TypeScript 正式包
+npm install @subrail/sdk
+
+# Python 正式包
+pip install subrail
+
+# 免安装 3 秒命令行体验（无需 API Key）
+npx -y -p @subrail/sdk subrail demo
+```
+
+免绑卡邮箱注册即可领 **$500 沙箱测试额度与 `sk_test_*` 密钥**：<https://subrailapi.com/login?utm_source=github_sdk>
+
 ## 本地测试与运行
 
 ```bash
