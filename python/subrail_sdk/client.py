@@ -304,7 +304,7 @@ class SubRailClient:
         if auth:
             if not self.api_key:
                 raise SubRailError(
-                    "API key required. Claim $500 sandbox credit at https://subrailapi.com/login?ref=github_oss.",
+                    "API key required for authenticated endpoint. Configure SUBRAIL_API_KEY (or obtain sk_test_* at https://subrailapi.com/login).",
                     code="API_KEY_REQUIRED",
                 )
             headers["Authorization"] = f"Bearer {self.api_key}"

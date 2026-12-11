@@ -1,171 +1,114 @@
-# @subrail/sdk (`ai-subscription-fulfillment-sdk`)
+<p align="center">
+  <img src="./assets/logo.svg" width="84" alt="SubRail SDK" />
+</p>
 
-> **Definition:** SubRail SDK (`@subrail/sdk` for Node.js/TypeScript and `subrail` for Python) is a zero-dependency **Programmatic AI Subscription Fulfillment & Merchant-Locked Virtual Card Rail**. Run `subrail demo` without registration, route sandbox and live keys automatically, recharge active virtual cards at $0 fee across 5–6 accounts, and verify HMAC webhooks safely.
+<h1 align="center">ai-subscription-fulfillment-sdk</h1>
 
-[![Node.js 20+](https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen.svg)](https://nodejs.org/)
-[![Python 3.9+](https://img.shields.io/badge/python-%3E%3D3.9-blue.svg)](https://www.python.org/)
-[![Dependencies](https://img.shields.io/badge/dependencies-0-blue.svg)](#30-second-zero-registration-cli-demo)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+<p align="center">
+  <strong>Zero-Dependency Node.js, TypeScript &amp; Python SDK + CLI for AI Subscription Fulfillment &amp; Virtual Cards</strong><br/>
+  <sub>零依赖 Node.js / TS / Python 双语言 SDK · 固定 Idempotency-Key 防重 · Webhook HMAC 恒定时间验签 · 202 状态机对账</sub>
+</p>
 
-Official Platform: [https://subrailapi.com](https://subrailapi.com) · Claim `$500` Free Sandbox Balance: [Console Quickstart](https://subrailapi.com/console?ref=github_cli) · Agent Docs: [llms.txt](llms.txt)
+<p align="center">
+  <a href="./README.md">English</a> ·
+  <a href="./README.zh-CN.md">简体中文</a> ·
+  <a href="./README.ru.md">Русский</a> ·
+  <a href="./src/index.d.ts">TypeScript Types</a> ·
+  <a href="./python/subrail_sdk/client.py">Python Client</a> ·
+  <a href="./llms.txt">llms.txt</a>
+</p>
 
----
-
-## Why SubRail SDK vs. Alternatives
-
-| Capability | **SubRail SDK (Node + Python)** | DIY Retail Card Providers | Legacy Card-Code Resellers |
-| --- | --- | --- | --- |
-| **External Dependencies** | **0 dependencies** (`fetch` + stdlib `urllib`/`hmac`) | Heavy HTTP + crypto dependency trees | Custom brittle scrapers |
-| **3-Second Tryout CLI** | **`npx -y github:subrail-ai/ai-subscription-fulfillment-sdk demo`** (no signup) | Account + KYC required first | Manual chat orders |
-| **SKU Coverage** | **60 SKUs** (7 direct protocols, 19 atomic-lock inventory, 4 card scenes) | Cards only | Limited manual inventory |
-| **Card Reuse & Amortization** | **`$0` recharge fee** (`$5–$500`, cap `$2,000`), 1 card shares 5–6 accounts | Repeat card issuance fee per account | Zero reuse |
-| **`HTTP 202` Idempotency Safety** | Built-in `rechargeCardSafe()` / `recharge_card_safe()` never rotates `Idempotency-Key` | Naive retries cause duplicate charges | Manual reconciliation |
-| **Webhook Security** | Constant-time `verifyWebhookSignature()` with 300s replay guard | Manual HMAC glue code | Polling only |
-| **Buyer White-Label Link** | Zero-watermark 4-language `https://subrailapi.com/r/<rdm_*>` | Build your own UI | Plaintext codes |
-
----
-
-## 30-Second Zero-Registration CLI Demo
-
-Test the live API, inspect the 60-SKU catalog, preview card amortization across 5–6 accounts, and generate a zero-watermark dry-run redemption link in 3 seconds — without creating an account:
-
-```bash
-npx -y github:subrail-ai/ai-subscription-fulfillment-sdk demo
-```
-
-Need offline deterministic output or JSON for automation?
-
-```bash
-npx -y github:subrail-ai/ai-subscription-fulfillment-sdk demo --offline --json
-```
-
-Useful subcommands:
-
-```bash
-# Filter live operational SKUs
-npx -y github:subrail-ai/ai-subscription-fulfillment-sdk catalog --operational --type direct_topup
-
-# Verify a webhook payload signature locally
-npx -y github:subrail-ai/ai-subscription-fulfillment-sdk check-webhook \
-  --sig "t=1765400000,v1=..." \
-  --secret "$SUBRAIL_WEBHOOK_SECRET" \
-  --body '{"event":"order.completed"}'
-```
-
-### Virtual Card Cost Amortization (1 Card Across 5–6 Accounts)
-
-Because secondary card recharges (`$5.00–$500.00`, cap `$2,000.00`) cost **`$0`**, one 72h active card routinely funds 5–6 accounts:
-
-| Tier | Card Open Fee | 1 Account | **5 Accounts** | **6 Accounts** | Secondary Recharge Fee |
-| --- | --- | --- | --- | --- | --- |
-| **Standard (`<$30` face)** | `$2.60` | `$2.60` | **`$0.52 / acct`** | **`$0.43 / acct`** | **`$0.00`** |
-| **Standard (`$30+` face)** | `$2.85` | `$2.85` | **`$0.57 / acct`** | **`$0.48 / acct`** | **`$0.00`** |
-| **8-Tier USDT SVIP** | `$1.10` | `$1.10` | **`$0.22 / acct`** | **`$0.18 / acct`** | **`$0.00`** |
-
-Ready for live sandbox testing? Claim **`$500` free sandbox balance** (no credit card required) at:
-[https://subrailapi.com/console?ref=github_cli](https://subrailapi.com/console?ref=github_cli) (or [https://subrailapi.com/login?ref=github_oss](https://subrailapi.com/login?ref=github_oss))
+<p align="center">
+  <img src="https://img.shields.io/badge/Node.js-%E2%89%A520.0%20ESM-111827?style=flat-square" alt="Node 20+" />
+  <img src="https://img.shields.io/badge/Python-%E2%89%A53.10%20Stdlib-1D4ED8?style=flat-square" alt="Python 3.10+" />
+  <img src="https://img.shields.io/badge/Dependencies-Zero-16A34A?style=flat-square" alt="Zero Dependencies" />
+  <img src="https://img.shields.io/badge/License-MIT-475569?style=flat-square" alt="MIT License" />
+</p>
 
 ---
 
-## Node.js / TypeScript Quickstart
+## Overview
 
-Zero dependencies, pure ESM (`Node >= 20`) with full `.d.ts` types:
+**`@subrail/sdk`** (`ai-subscription-fulfillment-sdk`) provides lightweight, dependency-free Node.js (ESM + `.d.ts`) and Python SDKs plus a diagnostic CLI (`subrail`) targeting the SubRail programmatic fulfillment API (`https://subrailapi.com/v1` and `https://sandbox.subrailapi.com/v1`).
+
+When used alongside [`ai-auto-recharge-faka-plugin`](https://github.com/subrail-ai/ai-auto-recharge-faka-plugin), this package powers optional managed fulfillment (`FULFILLMENT_PROVIDER=subrail`) and HMAC webhook signature verification (`verifyWebhookSignature` / `verify_webhook_signature`).
+
+---
+
+## Features & Engineering Guarantees
+
+- **Zero Runtime Dependencies**: Uses native `fetch` and `node:crypto` on Node.js 20+, and standard library `urllib` / `hmac` on Python 3.10+.
+- **Mandatory `Idempotency-Key` Enforcement**: Every mutating write requires an idempotency key and enforces strict `HTTP 202 reconciling_uncertain` invariants (never rotates keys on uncertain settlement responses).
+- **Safe Card Reuse Primitives**: Helpers (`rechargeCardSafe` / `recharge_card_safe` and `calculateCardAmortization`) enforce `$5–$500` recharge bounds and track per-account open-fee amortization (`$0` secondary recharge fee across 5–6 accounts).
+- **Constant-Time Webhook Verification**: Implements `t=<unix>,v1=<hex_hmac_sha256>` verification with configurable replay tolerance (`default 300s`).
+- **Browser Key Guard**: Refuses client-side browser instantiation if `sk_*` keys appear in non-server environments.
+
+---
+
+## Quick Start
+
+### CLI Showcase (Key-Free Public Demo)
+
+```bash
+git clone https://github.com/subrail-ai/ai-subscription-fulfillment-sdk.git
+cd ai-subscription-fulfillment-sdk
+
+npm run demo
+npm test
+```
+
+### Node.js / TypeScript
 
 ```js
 import { SubRailClient, verifyWebhookSignature } from '@subrail/sdk';
 
-// sk_test_* keys automatically route to https://sandbox.subrailapi.com/v1
-// Live keys automatically route to https://subrailapi.com/v1
 const client = new SubRailClient({ apiKey: process.env.SUBRAIL_API_KEY });
 
-// 1. Key-free public catalog filtered by status === "operational"
-const catalog = await client.getCatalog({ operationalOnly: true });
-console.log(`Operational SKUs: ${catalog.skus.length} / ${catalog.total}`);
+// 1. Query operational catalog SKUs
+const catalog = await client.listCatalog();
 
-// 2. Issue a 72h merchant-locked card (8%-10% FX buffer, 5-decline auto-destroy)
-const card = await client.issueDisposableCard({
-  scene: 'cursor',
-  amountUsd: 20,
-  idempotencyKey: 'cursor_team_seat_001'
-});
-
-// 3. Recharge active card with $0 fee + HTTP 202 reconciling_uncertain guard
-//    Never rotates Idempotency-Key on HTTP 202!
-const recharge = await client.rechargeCardSafe(card.card_id, {
-  amountUsd: 20,
-  idempotencyKey: 'cursor_topup_batch_002'
-});
-console.log(recharge.status, recharge.idempotencyKey);
-
-// 4. Direct top-up + async polling + white-label buyer link
-const order = await client.createDirectFulfillment({
+// 2. Direct top-up with deterministic Idempotency-Key
+const order = await client.fulfillDirect({
   skuCode: 'GPT_PLUS_1M',
-  credential: process.env.BUYER_SESSION_JSON,
-  autoCancelRenewal: true
+  credentialPayload: process.env.BUYER_SESSION_JSON,
+  idempotencyKey: 'store_order_9901'
 });
-const finalOrder = await client.waitForOrder(order.order_id);
-const redeem = await client.createRedemption({ orderId: finalOrder.order_id, locale: 'en' });
-console.log('Zero-watermark buyer URL:', redeem.hosted_url);
+
+// 3. Issue or safely recharge a 72h merchant-locked virtual card
+const card = await client.issueVirtualCard({
+  scene: 'cursor',
+  amountUsd: 22,
+  idempotencyKey: 'card_open_cursor_01'
+});
+
+// Reuse active card with $0 secondary open fee across 5-6 accounts
+const recharged = await client.rechargeCardSafe(card.id, {
+  amountUsd: 22,
+  idempotencyKey: 'card_recharge_cursor_02'
+});
+
+// 4. Verify incoming webhook callback
+const valid = verifyWebhookSignature(rawBodyBuffer, req.headers['x-subrail-signature'], process.env.SUBRAIL_WEBHOOK_SECRET);
 ```
 
-### Webhook Signature Verification (Node.js)
-
-```js
-const isValid = verifyWebhookSignature(
-  rawBodyBuffer, // Pass raw unparsed Buffer or UTF-8 string
-  req.headers['x-subrail-signature'],
-  process.env.SUBRAIL_WEBHOOK_SECRET,
-  300 // 5-minute replay tolerance
-);
-```
-
----
-
-## Python Quickstart (Zero Dependencies)
-
-Pure Python standard library (`python >= 3.9`, located in `python/`):
+### Python
 
 ```python
 import os
 from subrail_sdk import SubRailClient, verify_webhook_signature
 
 client = SubRailClient(api_key=os.environ["SUBRAIL_API_KEY"])
-
-# Filter operational SKUs dynamically
-catalog = client.get_catalog(operational_only=True)
-
-# Safe recharge: preserves exact idempotency_key on HTTP 202 reconciling_uncertain
-recharge = client.recharge_card_safe(
-    card_id="crd_example_01",
-    amount_usd=20,
-    idempotency_key="cursor_topup_batch_002",
-)
-
-# Wait for async direct fulfillment completion
-order = client.wait_for_order("ord_example_01", timeout_sec=30.0)
-
-# Constant-time webhook verification
-ok = verify_webhook_signature(
-    raw_body=raw_request_bytes,
-    sig_header=headers["x-subrail-signature"],
-    secret=os.environ["SUBRAIL_WEBHOOK_SECRET"],
-    tolerance_sec=300,
-)
+catalog = client.list_catalog()
+card = client.issue_virtual_card(scene="cursor", amount_usd=22, idempotency_key="card_open_cursor_01")
 ```
 
----
+Run Python tests:
 
-## Funding & Agent Context
-
-- **Free `$500` Sandbox Balance (No Card Required)**: [https://subrailapi.com/console?ref=github_cli](https://subrailapi.com/console?ref=github_cli)
-- **Live Balance Top-Up**: 0% fee USDT (`BEP20` / `TRC20`, `$10` minimum).
-- **Peer Referral Bonus**: Refer a merchant reaching **`>= $100` net USDT deposit** and **`>= $35` settled spend** in 30 days to unlock **30-day Super SVIP** + commission for the referrer and **30-day Mini VIP** for the referee.
-- **LLM / Context7 Reference**: See [llms.txt](llms.txt) for machine-indexed API documentation.
-
-## Third-Party Trademark Notice
-
-SubRail is an independent **Programmatic AI Subscription Fulfillment & Merchant-Locked Virtual Card Rail**. ChatGPT / OpenAI, Claude / Anthropic, Gemini / Google, Grok / xAI, Cursor, Midjourney, Windsurf, Suno, Devin, and X Premium are trademarks of their respective owners. SubRail has no affiliation with or endorsement from these third-party services.
+```bash
+cd python
+python -m unittest discover -s tests
+```
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+[MIT](./LICENSE)

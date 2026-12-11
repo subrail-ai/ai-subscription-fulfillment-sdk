@@ -262,7 +262,7 @@ test('CLI demo --offline --json, catalog --offline, and check-webhook work clean
   assert.equal(demoJson.card_amortization_table.tiers[0].perAccount5, 0.52);
   assert.equal(demoJson.card_amortization_table.tiers[2].perAccount5, 0.22);
   assert.equal(demoJson.dry_run_whitelabel_redeem.watermark_free, true);
-  assert.equal(demoJson.sandbox_signup_url, 'https://subrailapi.com/console?ref=github_cli');
+  assert.equal(demoJson.sandbox_signup_url, 'https://subrailapi.com/console');
 
   // Human-readable output check
   const textDemo = await execFileAsync(process.execPath, [cliPath, 'demo', '--offline'], {
@@ -270,7 +270,7 @@ test('CLI demo --offline --json, catalog --offline, and check-webhook work clean
   });
   assert.match(textDemo.stdout, /\$0\.52/);
   assert.match(textDemo.stdout, /\$0\.22/);
-  assert.match(textDemo.stdout, /https:\/\/subrailapi\.com\/console\?ref=github_cli/);
+  assert.match(textDemo.stdout, /https:\/\/subrailapi\.com\/console/);
 
   // check-webhook CLI command
   const nowSec = Math.floor(Date.now() / 1000);

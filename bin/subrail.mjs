@@ -8,8 +8,8 @@ import {
 } from '../src/index.mjs';
 
 const CLI_VERSION = '1.0.0';
-const CONSOLE_SIGNUP_URL = 'https://subrailapi.com/console?ref=github_cli';
-const LOGIN_SIGNUP_URL = 'https://subrailapi.com/login?ref=github_oss';
+const CONSOLE_SIGNUP_URL = 'https://subrailapi.com/console';
+const LOGIN_SIGNUP_URL = 'https://subrailapi.com/login';
 
 const OFFLINE_SNAPSHOT = {
   catalog: {
@@ -139,7 +139,7 @@ function printHelp() {
       '  -h, --help         Show help',
       '  -v, --version      Show version',
       '',
-      `Claim $500 free sandbox balance: ${CONSOLE_SIGNUP_URL}`,
+      `Developer Console & Sandbox Keys: ${CONSOLE_SIGNUP_URL}`,
       ''
     ].join('\n')
   );
@@ -245,7 +245,7 @@ async function runDemo(flags) {
     `    Redeem Link: ${redeemDryRun.hosted_url} (Zero-Watermark 4-Language Hosted Page)`,
     `    Balance Deducted: $0.00`,
     '',
-    '[4] Claim $500 Free Sandbox Test Balance (No Card Required)',
+    '[4] Developer Console & Sandbox Environment',
     `    --> ${CONSOLE_SIGNUP_URL}`,
     ''
   ];

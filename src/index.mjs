@@ -295,7 +295,7 @@ export class SubRailClient {
     if (auth) {
       if (!this.apiKey) {
         throw new SubRailError(
-          'API key required for authenticated endpoint. Claim $500 sandbox balance at https://subrailapi.com/login?ref=github_oss.',
+          'API key required for authenticated endpoint. Configure SUBRAIL_API_KEY (or obtain sk_test_* at https://subrailapi.com/login).',
           { code: 'API_KEY_REQUIRED' }
         );
       }

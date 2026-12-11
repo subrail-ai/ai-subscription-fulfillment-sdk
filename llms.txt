@@ -2,7 +2,7 @@
 
 > Programmatic AI Subscription Fulfillment & Merchant-Locked Virtual Card Rail.
 > Base URLs: Live `https://subrailapi.com/v1` | Sandbox `https://sandbox.subrailapi.com/v1`
-> Free `$500` Sandbox Credit (No Card Required): `https://subrailapi.com/login?ref=github_oss` · CLI Console: `https://subrailapi.com/console?ref=github_cli`
+> Optional Hosted Sandbox Keys (`sk_test_*`): `https://subrailapi.com/login` · Console: `https://subrailapi.com/console`
 
 ## Key-Free Public Endpoints (No API Key Required)
 
@@ -21,8 +21,8 @@
 
 ## Virtual Card Lifecycle & Reuse Economics
 
-- `POST /v1/cards/disposable`: Issues a 72h single-merchant virtual card (`8%–10%` FX buffer, 5-decline auto-destruction). Live issuance fee starts at `$2.60` (`$2.85` for `$30+` face values), dropping across 8 USDT cumulative top-up SVIP tiers to `$1.10/card`.
-- `POST /v1/cards/{id}/recharge`: **`$0` secondary issuance fee** (`$5.00–$500.00` per recharge, `$2,000.00` per-card cap). Share 1 active card across 5–6 accounts to amortize issuance fees (`$2.60 / 5 = $0.52/account`, SVIP `$1.10 / 5 = $0.22/account`).
+- `POST /v1/cards/disposable`: Issues a 72h single-merchant virtual card (`8%–10%` FX buffer, 5-decline auto-destruction). Standard live issuance fee starts at `$2.60` (`$2.85` for `$30+` face values), scaled by account volume tier.
+- `POST /v1/cards/{id}/recharge`: **`$0` secondary issuance fee** (`$5.00–$500.00` per recharge, `$2,000.00` per-card cap). Sharing 1 active card across 5–6 accounts amortizes issuance overhead from `$2.60 / 5 = $0.52/account` down based on tier.
 - `POST /v1/cards/{id}/freeze`, `POST /v1/cards/{id}/unfreeze`, `POST /v1/cards/{id}/reclaim`, `GET /v1/cards`.
 - **CRITICAL `HTTP 202 reconciling_uncertain` Invariant**: Never rotate `Idempotency-Key` or blindly resend a write request when receiving `HTTP 202 reconciling_uncertain`. Query `GET /v1/cards` or `GET /v1/orders/{id}` first, or use `client.rechargeCardSafe(...)` (Node) / `client.recharge_card_safe(...)` (Python).
 
